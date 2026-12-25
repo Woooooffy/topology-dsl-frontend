@@ -36,13 +36,15 @@
 // 64-port part exactly; only the leaves need the 128-port switch.
 //
 // Latency is a uniform 700 ns on every fabric link, matching rail_optimized_256gpu.topo.
-// One node: 8 GPUs fully served by a single NVSwitch at 1800 GBps per GPU.
+// One node: 8 GPUs fully served by a single NVSwitch at 900 GBps per GPU PER DIRECTION
+// (NVLink 5, B200/B300). A `link` carries its bandwidth EACH WAY, so the figure must be per
+// direction; until 2026-12-25 this said 1800, NVIDIA's two-way sum, which doubled NVLink.
 
 module server() {
     node nvsw type=nvswitch;
     for g in (0, 7) {
         node gpu{g} type=gpu;
-        link gpu{g} nvsw bandwidth=1800[GBps] latency=700[ns];
+        link gpu{g} nvsw bandwidth=900[GBps] latency=700[ns];
     }
 }
 

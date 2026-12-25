@@ -23,13 +23,15 @@
 // Latency is a uniform 700 ns on every link. The Python classes these files port give
 // intra-host links a shorter alpha (0.35 us), but no result here turns on it -- the
 // binding constraints are all capacity cuts -- so the files keep one value throughout.
-// One node: 8 GPUs fully served by a single NVSwitch at 1800 GBps per GPU.
+// One node: 8 GPUs fully served by a single NVSwitch at 900 GBps per GPU PER DIRECTION
+// (NVLink 5, B200/B300). A `link` carries its bandwidth EACH WAY, so the figure must be per
+// direction; until 2026-12-25 this said 1800, NVIDIA's two-way sum, which doubled NVLink.
 
 module server() {
     node nvsw type=nvswitch;
     for g in (0, 7) {
         node gpu{g} type=gpu;
-        link gpu{g} nvsw bandwidth=1800[GBps] latency=700[ns];
+        link gpu{g} nvsw bandwidth=900[GBps] latency=700[ns];
     }
 }
 
